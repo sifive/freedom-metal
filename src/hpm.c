@@ -220,8 +220,9 @@ int metal_hpm_enable_access(struct metal_cpu *gcpu, metal_hpm_counter counter) {
                          ".align 4 \n\t"
                          "1: \n\t"
                          "csrw mtvec, %1 \n\t"
-                         : "+r"(val), "+r"(temp)
-                         : "r"(1 << counter));
+                         : "=&r"(val), "=&r"(temp)
+                         : "r"(1UL << counter)
+                         : "memory");
 
     return METAL_HPM_RET_OK;
 }
@@ -245,8 +246,9 @@ int metal_hpm_disable_access(struct metal_cpu *gcpu,
                          ".align 4 \n\t"
                          "1: \n\t"
                          "csrw mtvec, %1 \n\t"
-                         : "+r"(val), "+r"(temp)
-                         : "r"(~(1 << counter)));
+                         : "=&r"(val), "=&r"(temp)
+                         : "r"(~(1UL << counter))
+                         : "memory");
 
     return METAL_HPM_RET_OK;
 }
